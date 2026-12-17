@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Allegato 19 – Generatore PDF</title></head>
+<body><p style="font-family:system-ui,sans-serif;padding:20px">Carico l’app…</p>
+<script>
+fetch("index.html",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(h){
+ h=h.replace("</body>",'<script src="riconoscimento.js"><\/script></body>');
+ document.open();document.write(h);document.close();
+}).catch(function(){
+ document.body.innerHTML='<p style="font-family:system-ui,sans-serif;padding:20px">Impossibile caricare l’app. <a href="index.html">Apri la versione precedente</a></p>';
+});
+</script></body></html>
